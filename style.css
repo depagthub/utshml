@@ -1,0 +1,355 @@
+/* --- Global Styles & Reset --- */
+:root {
+    --primary-color: #ff6e7f; /* Pink */
+    --secondary-color: #bfe9ff; /* Light Blue */
+    --accent-color: #6a5acd; /* Deep Purple */
+    --dark-bg: rgba(0, 0, 0, 0.4);
+    --text-light: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* Background Gradient Utama (Ungu ke Pink/Biru) */
+    background: linear-gradient(135deg, var(--accent-color) 0%, #a83dff 35%, #e040fb 70%, var(--primary-color) 100%);
+    min-height: 100vh;
+    color: var(--text-light);
+    overflow-x: hidden; /* Mencegah scroll horizontal dari elemen blur */
+}
+
+h1, h2, h3 {
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-top: 50px;
+    margin-bottom: 60px;
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+/* --- Utility Classes (Buttons) --- */
+.btn-primary, .btn-secondary, .btn-biaya {
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    display: inline-block;
+    margin-right: 15px;
+    transition: transform 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(255, 110, 127, 0.5);
+}
+
+.btn-secondary {
+    border: 2px solid var(--text-light);
+    color: var(--text-light);
+}
+
+.btn-daftar {
+    background: var(--secondary-color);
+    color: var(--accent-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.btn-biaya {
+    background: var(--text-light);
+    color: var(--accent-color);
+    font-weight: 700;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* --- Navigasi --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    /* Efek Blur/Transparan */
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    display: flex;
+    /* Hanya satu kolom karena gambar dihapus */
+    justify-content: center; /* Pusatkan konten */
+    align-items: center;
+    padding: 100px 5%;
+    text-align: center; /* Pusatkan teks */
+    position: relative;
+    z-index: 1; /* Agar konten di atas efek blur */
+}
+
+.hero-content {
+    flex: none; /* Tidak lagi membutuhkan flex: 2 */
+    max-width: 800px; /* Batasi lebar konten agar tidak terlalu melebar */
+}
+
+/* Hapus styling untuk .hero-image karena elemennya sudah tidak ada di HTML */
+/* Jika Anda ingin menghilangkan elemen ini tapi tetap ada di HTML, gunakan display: none; */
+.hero-image {
+    display: none;
+}
+
+
+.stats {
+    display: flex;
+    margin-top: 50px;
+    gap: 30px;
+    justify-content: center; /* Pusatkan statistik */
+}
+
+.stats div span {
+    display: block;
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* --- Content Sections --- */
+.content-section {
+    padding: 80px 5%;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Program Unggulan --- */
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.program-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.card-icon i {
+    font-size: 2em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* --- Timeline Pendaftaran --- */
+.timeline-container {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 30px; /* Ruang untuk garis */
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: var(--secondary-color);
+}
+
+.timeline-item {
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.timeline-dot {
+    width: 15px;
+    height: 15px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    position: absolute;
+    left: -37px; /* Sesuaikan posisi dot di garis */
+    top: 5px;
+    border: 3px solid var(--accent-color);
+}
+
+/* --- Investasi Pendidikan --- */
+.biaya-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.biaya-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    min-width: 300px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.biaya-card h3 {
+    color: var(--secondary-color);
+}
+
+.biaya-card .price {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 15px 0 30px;
+}
+
+.biaya-card.featured {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 20px rgba(255, 110, 127, 0.5); /* Neon Glow */
+    transform: scale(1.05);
+}
+
+/* --- Life at Campus --- */
+.campus-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.gallery-item {
+    width: 300px;
+    height: 200px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-item div {
+    width: 100%;
+    height: 100%;
+    background-color: #333; /* Placeholder visual */
+    background-size: cover;
+    background-position: center;
+}
+/* Anda perlu mengganti ini dengan gambar asli: */
+.img-1 { background-image: url('placeholder-kampus1.jpg'); }
+.img-2 { background-image: url('placeholder-kampus2.jpg'); }
+
+/* --- Alumni Stories --- */
+.alumni-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.alumni-card {
+    background: var(--dark-bg);
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.alumni-avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+}
+
+/* --- CTA Footer --- */
+.cta-footer {
+    text-align: center;
+    padding: 80px 5%;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.btn-daftar-besar {
+    margin-top: 20px;
+    font-size: 1.2em;
+    padding: 15px 35px;
+    background: var(--primary-color);
+    color: #000;
+    border-radius: 50px;
+    font-weight: 700;
+}
+
+
+/* --- Media Queries (Responsiveness) --- */
+@media (max-width: 1024px) {
+    .program-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hero-image {
+        display: none; /* Sembunyikan gambar besar di mobile */
+    }
+
+    .nav-links {
+        display: none; /* Anda bisa mengganti ini dengan menu hamburger */
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .stats {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .program-grid, .biaya-cards, .campus-gallery, .alumni-grid {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .biaya-card, .alumni-card {
+        min-width: auto;
+    }
+
+    .btn-primary, .btn-secondary {
+        display: block;
+        margin: 10px 0;
+    }
+}
